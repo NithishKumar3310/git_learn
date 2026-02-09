@@ -154,3 +154,46 @@ body {
     color: var(--text-color);
     transition: background 0.4s ease, color 0.4s ease;
 }
+.light-theme body {
+    background-size: 200% 200%;
+    animation: bgMove 12s ease infinite;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.light-theme .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+}
+.light-theme .input-box input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+.input-box button:active {
+    transform: scale(0.96);
+}
+.light-theme .task-list li {
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.light-theme .task-list li:hover {
+    background: #f9fafb;
+    transform: translateX(4px);
+}
+.app {
+    animation: appFade 0.6s ease;
+}
+
+@keyframes appFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
