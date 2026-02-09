@@ -9,11 +9,12 @@
 
 body {
     min-height: 100vh;
-    background: linear-gradient(135deg, #667eea, #764ba2);
+    background: var(--bg-gradient);
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #fff;
+    color: var(--text-color);
+    transition: background 0.3s, color 0.3s;
 }
 
 .app {
@@ -36,13 +37,13 @@ body {
 }
 
 .card {
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--card-bg);
     backdrop-filter: blur(15px);
     padding: 20px;
     border-radius: 16px;
     box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    transition: background 0.3s;
 }
-
 .input-box {
     display: flex;
     gap: 10px;
@@ -115,4 +116,25 @@ body {
         opacity: 1;
         transform: translateY(0);
     }
+}
+:root {
+    --bg-gradient: linear-gradient(135deg, #667eea, #764ba2);
+    --card-bg: rgba(255, 255, 255, 0.15);
+    --text-color: #ffffff;
+}
+
+.light-theme {
+    --bg-gradient: linear-gradient(135deg, #fdfbfb, #ebedee);
+    --card-bg: #ffffff;
+    --text-color: #000000;
+}
+.theme-toggle {
+    margin-top: 10px;
+    background: transparent;
+    border: 1px solid currentColor;
+    color: inherit;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
 }

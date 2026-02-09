@@ -22,3 +22,21 @@ function addTask() {
     document.getElementById("taskList").appendChild(li);
     input.value = "";
 }
+function toggleTheme() {
+    document.body.classList.toggle("light-theme");
+
+    const isLight = document.body.classList.contains("light-theme");
+    localStorage.setItem("theme", isLight ? "light" : "dark");
+
+    document.querySelector(".theme-toggle").textContent = isLight ? "🌞" : "🌙";
+}
+
+// Load saved theme
+window.onload = function () {
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "light") {
+        document.body.classList.add("light-theme");
+        document.querySelector(".theme-toggle").textContent = "🌞";
+    }
+};
